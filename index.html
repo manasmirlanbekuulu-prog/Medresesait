@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Medrese</title>
+  <link rel="stylesheet" href="11.css">
+</head>
+<body>
+  <header>
+    <h1>Medrese</h1>
+    <nav>
+      <button id="show-courses">Курсы</button>
+      <button id="show-login">Кирүү / Тиркелүү</button>
+      <button id="show-admin">Админ</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="courses-section">
+      <h2>Курстар</h2>
+      <ul id="courses-list"></ul>
+    </section>
+
+    <section id="auth-section" style="display:none;">
+      <h2>Авторизация</h2>
+      <div>
+        <h3>Тиркелүү</h3>
+        <input id="reg-name" placeholder="Name">
+        <input id="reg-email" placeholder="Email">
+        <input id="reg-pass" placeholder="Password" type="password">
+        <button id="btn-register">Тиркелүү</button>
+      </div>
+      <div>
+        <h3>Кирүү</h3>
+        <input id="login-email" placeholder="Email">
+        <input id="login-pass" placeholder="Password" type="password">
+        <button id="btn-login">Кирүү</button>
+      </div>
+      <div id="auth-msg"></div>
+    </section>
+
+    <section id="admin-section" style="display:none;">
+      <h2>Admin: Create Course</h2>
+      <input id="course-title" placeholder="Title">
+      <textarea id="course-desc" placeholder="Description"></textarea>
+      <input id="course-price" placeholder="Price">
+      <button id="btn-create-course">Create</button>
+      <div id="admin-msg"></div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="/api/docs" target="_blank">API Docs (Swagger)</a>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

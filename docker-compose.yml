@@ -1,0 +1,31 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: medrese_user
+      POSTGRES_PASSWORD: medrese_pass
+      POSTGRES_DB: medrese_db
+    volumes:
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+  backend:
+    build: ./backend
+    environment:
+      PORT: 4000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: medrese_user
+      DB_PASSWORD: medrese_pass
+      DB_NAME: medrese_db
+      JWT_SECRET: change-me
+    ports:
+      - "4000:4000"
+    depends_on:
+      - db
+    volumes:
+      - ./:/app:delegated
+volumes:
+  db_data:
